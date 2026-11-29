@@ -5,7 +5,7 @@
 // Author: Grace Currier-Moritsugu
 // Email: gcurrier-moritsugu@myseneca.ca
 // Student ID: 136335247
-// Contains the headers for the tvShow module
+// Contains the code for the tvShow module
 // 
 // I declare that this submission is the result of my own work and I only copied the code that my professor provided to complete my assignments. 
 // This submitted piece of work has not been shared with any other student or 3rd party content provider except for the code copied from the professor.
@@ -127,7 +127,7 @@ namespace seneca {
                 });
         return totalLength / m_episodes.size();
     }
-    std::list<std::string> TvShow::getLongEpisodes() const {
+        std::list<std::string> TvShow::getLongEpisodes() const {
         std::list<TvEpisode> longEps;
         std::list<std::string> longEpsStr;
 
