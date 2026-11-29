@@ -14,19 +14,20 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/17/2026      Beginning book module
 // Grace Currier-Moritsugu  11/24/2026      Added in display function from Github
-// Grace Currier-Moritsugu  11/29/2026      Fixing createItem function
+// Grace Currier-Moritsugu  11/29/2026      Fixing createItem function and compilation errors
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <iomanip>
 #include "mediaItem.h"
 #include "book.h"
 #include "settings.h"
 using namespace std;
 namespace seneca {
     Book::Book(const std::string title, const std::string& summary, unsigned short year, const std::string author, const std::string country, double price) : 
-        mediaItem(title, summary, year), m_author(author), m_country(country), m_price(price) { 
+        MediaItem(title, summary, year), m_author(author), m_country(country), m_price(price) { 
 
     }
 
@@ -45,9 +46,11 @@ namespace seneca {
                 else
                     out << this->getSummary().substr(0, g_settings.m_maxSummaryWidth - 3) << "...";
             }
-            else
+            else {
                 out << this->getSummary();
-                out << std::endl;
+            }
+            out << std::endl;
+                
         }
         else {
             size_t pos = 0;

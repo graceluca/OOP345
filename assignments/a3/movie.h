@@ -25,7 +25,7 @@ namespace seneca {
         public: 
             using MediaItem::MediaItem;
             void display(std::ostream& out) const override;
-            Movie* createItem(const std::string& strMovie);
+            static Movie* createItem(const std::string& strMovie);
     };
 }
 #endif

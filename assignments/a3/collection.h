@@ -26,9 +26,9 @@ namespace seneca {
     class Collection {
         private:
             std::string m_name;
-            std::vector<MediaItem> m_items{};
+            std::vector<MediaItem*> m_items{};
             void (*m_ptr)(const Collection&, const MediaItem&);
-            void trimSummary(MediaItem item);
+            void trimSummary(MediaItem* item);
         public:
             Collection(const std::string& name);
             
@@ -46,8 +46,9 @@ namespace seneca {
             MediaItem* operator[](const std::string& title) const;
             void removeQuotes();
             void sort(const std::string& field);
+            friend std::ostream& operator<<(std::ostream& os, const Collection& col);
 
     };
-    friend ostream& operator<<(ostream& os, const Collection& col);
+    
 }
 #endif

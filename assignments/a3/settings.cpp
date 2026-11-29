@@ -15,10 +15,8 @@
 // Grace Currier-Moritsugu  11/17/2026      Beginning settings module
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
-#include <iostream>
 #include "settings.h"
 using namespace std;
 namespace seneca {
-    g_settings.m_maxSummaryWidth = 80;
-    g_settings.m_tableView = false;
+    Settings g_settings{80, false};
 }

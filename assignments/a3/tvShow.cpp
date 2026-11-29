@@ -19,7 +19,6 @@
 ***********************************************************************/
 #include <iostream>
 #include <string>
-#include <vector>
 #include <iomanip>
 #include <iterator>
 #include <numeric>
@@ -36,13 +35,6 @@ namespace seneca {
     bool TvShow::matchingId(std::string otherId) const {
         return m_id == otherId;
     }
-
-    unsigned int TvShow::convertTime(const std::string& time) const {
-                unsigned int hours = std::stoi(time.substr(0,2));
-                unsigned int minutes = std::stoi(time.substr(3,2));
-                unsigned int seconds = std::stoi(time.substr(6,2));
-                return (hours * 3600) + (minutes * 60) + seconds; 
-            }
 
     void TvShow::display(std::ostream& out) const {
         if (g_settings.m_tableView)

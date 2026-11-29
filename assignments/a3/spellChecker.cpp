@@ -18,6 +18,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <iomanip>
 #include "spellChecker.h"
 using namespace std;
 namespace seneca {
@@ -37,7 +38,7 @@ namespace seneca {
         }
     }
     void SpellChecker::operator()(std::string& text) {
-        int wordFound = -2;
+        std::string::size_type wordFound = -2;
         std::size_t i = 0;
         while (i < 6) {
             wordFound = text.find(m_badWords[i], 0);

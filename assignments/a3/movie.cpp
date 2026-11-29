@@ -19,6 +19,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <iomanip>
 #include "mediaItem.h"
 #include "movie.h"
 #include "settings.h"
@@ -38,9 +39,10 @@ namespace seneca {
                  else
                     out << this->getSummary().substr(0, g_settings.m_maxSummaryWidth - 3) << "...";
             }
-            else
-                out << this->getSummary();
-                out << std::endl;
+            else {
+                out << this->getSummary(); 
+            }
+            out << std::endl;
         }
         else {
             size_t pos = 0;

@@ -22,11 +22,20 @@
 #include <algorithm>
 #include <stdexcept>
 #include "mediaItem.h"
+#include "collection.h"
 using namespace std;
 namespace seneca {
-    void Collection::trimSummary(MediaItem item) {
-        item.m_summary.erase(std::remove(item.m_summary.begin(), item.m_summary.end(), '\"'), item.m_summary.end());
-        item.m_summary.erase(std::remove(item.m_summary.begin(), item.m_summary.end(), '\"'), item.m_summary.end());
+    void Collection::trimSummary(MediaItem* item) {
+        if (item == nullptr) {
+            return;
+        }
+
+        std::string summary = item->getSummary();
+        summary.erase(
+            std::remove(summary.begin(), summary.end(), '"'),
+            summary.end()
+        );
+        item->setSummary(summary);
     }
 
     Collection::Collection(const std::string& name) : m_name(name), m_ptr(NULL) {
@@ -45,16 +54,22 @@ namespace seneca {
     }
 
     void Collection::setObserver(void (*observer)(const Collection&, const MediaItem&)) {
-        m_ptr = &observer;
+        m_ptr = observer;
     }
 
     Collection& Collection::operator+=(MediaItem* item) {
-        std::string title = item.getTitle()
-        auto it = std::find_if(m_items.begin(), m_items.end()[title](const MediaItem& item) {
-            return item.getTitle() == title;
-        });
+        std::string title = item->getTitle();
+        auto it = std::find_if(
+            m_items.begin(), m_items.end(), 
+            [title](const MediaItem* extant) {
+                return extant->getTitle() == title;
+            }
+        );
         if (it != m_items.end()) {
-            m_ptr(*this, item)
+            m_items.push_back(item);
+            if (m_ptr) {
+                m_ptr(*this, *item);
+            }
         }
         else {
             delete item;
@@ -70,31 +85,35 @@ namespace seneca {
     }
 
     MediaItem* Collection::operator[](const std::string& title) const {
-        auto it = std::find_if(m_items.begin(), m_items.end()[title](MediaItem item) {
-            return item.getTitle() == title;
+        auto it = std::find_if(m_items.begin(), m_items.end(), [title](const MediaItem* item) {
+            return item->getTitle() == title;
         });
-        return it == m_items.end() ? nullptr : &*it;
+        return it == m_items.end() ? nullptr : *it;
     }
 
     void Collection::removeQuotes() {
-        for_each(m_items.begin(), m_items.end(), trimSummary);
+        for_each(m_items.begin(), m_items.end(), 
+            [this](MediaItem* item) { 
+                trimSummary(item);
+            }
+        );
     }
 
     void Collection::sort(const std::string& field) {
-        std::sort(m_items.begin(), m_items.end(), [&field](const MediaItem& a, const MediaItem& b) {
+        std::sort(m_items.begin(), m_items.end(), [&field](MediaItem* a, MediaItem* b) {
             if (field == "title") {
-                return a.m_title < b.m_title;
+                return a->getTitle() < b->getTitle();
             }
             else if (field == "year") {
-                return a.m_year < b.m_year;
+                return a->getYear() < b->getYear();
             }
             return false;
         });
     }
 
     std::ostream& operator<<(std::ostream& os, const Collection& col) {
-        std::for_each(col.m_items.begin(), col.m_items.end(), [&os] (const MediaItem& item) {
-            os << item;
+        std::for_each(col.m_items.begin(), col.m_items.end(), [&os] (const MediaItem* item) {
+            os << *item; 
         });
         return os;
     }

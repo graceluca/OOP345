@@ -17,7 +17,6 @@
 ***********************************************************************/
 #ifndef SENECA_SETTINGS_H
 #define SENECA_SETTINGS_H
-#include <iostream>
 #include <cstdint>
 namespace seneca {
     struct Settings {
