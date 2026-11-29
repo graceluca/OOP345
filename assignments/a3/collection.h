@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/28/2026      Beginning collection module
+// Grace Currier-Moritsugu  11/29/2026      Added definition of insertion operator
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_COLLECTION_H
@@ -27,6 +28,7 @@ namespace seneca {
             std::string m_name;
             std::vector<MediaItem> m_items{};
             void (*m_ptr)(const Collection&, const MediaItem&);
+            void trimSummary(MediaItem item);
         public:
             Collection(const std::string& name);
             
@@ -46,5 +48,6 @@ namespace seneca {
             void sort(const std::string& field);
 
     };
+    friend ostream& operator<<(ostream& os, const Collection& col);
 }
 #endif

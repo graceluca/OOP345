@@ -13,15 +13,22 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/28/2026      Beginning collection module
+// Grace Currier-Moritsugu  11/29/2026      Adding in rest of the functions
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <stdexcept>
 #include "mediaItem.h"
 using namespace std;
 namespace seneca {
+    void Collection::trimSummary(MediaItem item) {
+        item.m_summary.erase(std::remove(item.m_summary.begin(), item.m_summary.end(), '\"'), item.m_summary.end());
+        item.m_summary.erase(std::remove(item.m_summary.begin(), item.m_summary.end(), '\"'), item.m_summary.end());
+    }
+
     Collection::Collection(const std::string& name) : m_name(name), m_ptr(NULL) {
     }
 
@@ -53,5 +60,42 @@ namespace seneca {
             delete item;
         }
         return *this;
+    }
+
+    MediaItem* Collection::operator[](std::size_t idx) const {
+        if (idx > m_items.size() || idx < 0) {
+            throw std::out_of_range("Bad index " + std::to_string(idx) + ". Collection has " + std::to_string(m_items.size()) + " items.");
+        }
+        return m_items[idx];
+    }
+
+    MediaItem* Collection::operator[](const std::string& title) const {
+        auto it = std::find_if(m_items.begin(), m_items.end()[title](MediaItem item) {
+            return item.getTitle() == title;
+        });
+        return it == m_items.end() ? nullptr : &*it;
+    }
+
+    void Collection::removeQuotes() {
+        for_each(m_items.begin(), m_items.end(), trimSummary);
+    }
+
+    void Collection::sort(const std::string& field) {
+        std::sort(m_items.begin(), m_items.end(), [&field](const MediaItem& a, const MediaItem& b) {
+            if (field == "title") {
+                return a.m_title < b.m_title;
+            }
+            else if (field == "year") {
+                return a.m_year < b.m_year;
+            }
+            return false;
+        });
+    }
+
+    std::ostream& operator<<(std::ostream& os, const Collection& col) {
+        std::for_each(col.m_items.begin(), col.m_items.end(), [&os] (const MediaItem& item) {
+            os << item;
+        });
+        return os;
     }
 }
