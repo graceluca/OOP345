@@ -14,6 +14,7 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/17/2026      Beginning book module
 // Grace Currier-Moritsugu  11/24/2026      Added in display function from Github
+// Grace Currier-Moritsugu  11/29/2026      Fixing createItem function
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -76,22 +77,22 @@ namespace seneca {
         // find the title
         indexA = strBook.substr(indexA, strBook.length()).find_first_not_of(' ');
         indexB = strBook.find(',', indexA);
-        std::string title = strBook.substr(indexA, indexB);
+        std::string title = strBook.substr(indexA, indexB - indexA);
 
         // find the country
         indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
         indexB = strBook.find(',', indexA);
-        std::string country = strBook.substr(indexA, indexB);
+        std::string country = strBook.substr(indexA, indexB - indexA);
 
         // find the price
         indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
         indexB = strBook.find(',', indexA);
-        double price = std::stod(strBook.substr(indexA, indexB), nullptr);
+        double price = std::stod(strBook.substr(indexA, indexB - indexA), nullptr);
 
         // find the year
         indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
         indexB = strBook.find(',', indexA);
-        unsigned short year = std::stoi(strBook.substr(indexA, indexB), nullptr);
+        unsigned short year = std::stoi(strBook.substr(indexA, indexB - indexA), nullptr);
 
         //find the summary
         indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');

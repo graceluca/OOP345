@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/24/2026      Beginning movie module
+// Grace Currier-Moritsugu  11/29/2026      Fixing createItem function
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -68,7 +69,7 @@ namespace seneca {
         // find the year
         indexA = strMovie.substr(indexA, strMovie.length()).find_first_not_of(' ');
         indexB = strMovie.find(',', indexA);
-        unsigned short year = std::stoi(strMovie.substr(indexA, indexB), nullptr);
+        unsigned short year = std::stoi(strMovie.substr(indexA, indexB - indexA), nullptr);
 
         // find the summary
         indexA = strMovie.substr(indexB, strMovie.length()).find_first_not_of(' ');
