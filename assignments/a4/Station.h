@@ -27,7 +27,7 @@ namespace seneca {
             std::string m_description;
             std::size_t m_nextSerial;
             std::size_t m_stock;
-            static inline std::size_t m_widthField;
+            static inline std::size_t m_widthField = 0;
             static inline std::size_t id_generator;
         public: 
             Station(const std::string& strStation);
