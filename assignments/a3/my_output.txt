@@ -722,10 +722,10 @@ Game of Thrones [2011]
             "Dany makes a difficult decision in Meereen. Jon recruits the help of an
              unexpected ally. Brienne searches for Sansa. Theon remains under Ramsay
             's control."
-    S05E06 "Unbowed, Unbent, Unbroken"
-            "Arya trains. Jorah and Tyrion run into slavers. Trystane and Myrcella m
-            ake plans. Jaime and Bronn reach their destination. The Sand Snakes atta
-            ck."
+    S05E06 "Unbowed
+            Unbent, Unbroken" , "Arya trains. Jorah and Tyrion run into slavers. Try
+            stane and Myrcella make plans. Jaime and Bronn reach their destination. 
+            The Sand Snakes attack."
     S05E07 "The Gift"
             "Jon prepares for conflict. Sansa tries to talk to Theon. Brienne waits 
             for a sign. Stannis remains stubborn. Jaime attempts to reconnect with f

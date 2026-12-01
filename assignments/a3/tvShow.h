@@ -17,6 +17,7 @@
 // Grace Currier-Moritsugu  11/27/2026      Removed redundant helper function
 // Grace Currier-Moritsugu  11/29/2026      Fixing compilation errors
 // Grace Currier-Moritsugu  11/30/2026      Fixing memory leaks
+// Grace Currier-Moritsugu  12/01/2026      Fixing issue with the output
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_TVSHOW_H
@@ -103,10 +104,10 @@ namespace seneca {
                     episode.m_title = "";
                     indexB = indexA;
                 }
-                else if (strEpisode[indexA] == '"') {
-                    indexB = strEpisode.find('"', indexA + 1);
-                    episode.m_title = seneca::trimString(strEpisode.substr(indexA, indexB - indexA + 1));
-                    indexB = strEpisode.find(',', indexB + 1);
+                else { // if (strEpisode[indexA] == '"') {
+                    // indexB = strEpisode.find('"', indexA + 1);
+                    episode.m_title = seneca::trimString(strEpisode.substr(indexA, indexB - indexA));
+                    // indexB = strEpisode.find(',', indexB + 1);
                 }
                 
                 // find the summary
