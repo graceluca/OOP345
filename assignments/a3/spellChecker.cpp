@@ -55,7 +55,7 @@ namespace seneca {
         out << "Spellchecker Statistics" << std::endl;
         for (std::size_t i = 0; i < 6; i++) {
             out 
-                << std::setw(15) << std::right << m_badWords[i] 
+                << std::setw(15) << std::left << m_badWords[i] 
                 << ": " << m_timesCorrected[i] << " replacements" << std::endl;
         }
         

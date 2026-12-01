@@ -206,18 +206,20 @@ B | The Catcher in teh Rye............................ | US | 1951 | The story o
 
 >>>  T10: Use the Spellckecker Functor
 ==========:==========:==========:==========:==========
-            teh: 0 replacements
-      modiffied: 0 replacements
-          begim: 0 replacements
-      famillies: 0 replacements
-           Dork: 0 replacements
-         hibrid: 0 replacements
-            teh: 13 replacements
-      modiffied: 1 replacements
-          begim: 6 replacements
-      famillies: 1 replacements
-           Dork: 4 replacements
-         hibrid: 1 replacements
+Spellchecker Statistics
+teh            : 0 replacements
+modiffied      : 0 replacements
+begim          : 0 replacements
+famillies      : 0 replacements
+Dork           : 0 replacements
+hibrid         : 0 replacements
+Spellchecker Statistics
+teh            : 13 replacements
+modiffied      : 1 replacements
+begim          : 6 replacements
+famillies      : 1 replacements
+Dork           : 4 replacements
+hibrid         : 1 replacements
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 >>>  T11: Display Everything as Table
@@ -465,7 +467,7 @@ Agatha All Along [2024]
             "The truth of Agatha Harkness and The Witches' Road."
     S01E07 "Death's Hand in Mine"
             "Those remaining suffer the hand they are dealt in the next trial."
-    S01E05 "Darkest Hour, Wake Thy Power"
+    S01E05 "Darkest Hour__COMMA__ Wake Thy Power"
             "With enemies closing in, the coven flees under the light of a blood moon to the next ghastl
             y trial."
     S01E02 "Circle Sewn with Fate Unlock Thy Hidden Gate"
@@ -553,7 +555,7 @@ Game of Thrones [2011]
     S01E03 "Lord Snow"
             "Jon Snow attempts to find his place amongst the Night's Watch. Eddard a
             nd his daughters arrive at King's Landing."
-    S01E04 "Cripples, Bastards, and Broken Things"
+    S01E04 "Cripples__COMMA__ Bastards__COMMA__ and Broken Things"
             "Tyrion stops at Winterfell on his way home and gets a frosty reception 
             from Robb Stark. Eddard's investigation into the death of his predecesso
             r gets underway."
@@ -625,7 +627,7 @@ Game of Thrones [2011]
              Night's Watch survivors retreat south. In King's Landing, Tyrion asks f
             or his reward. Littlefinger offers Sansa a way out. Cersei hosts a dinne
             r for the royal family. Daenerys sails into Slaver's Bay."
-    S03E02 "Dark Wings, Dark Words"
+    S03E02 "Dark Wings__COMMA__ Dark Words"
             "Sansa says too much. Shae asks Tyrion for a favor. Jaime finds a way to
              pass the time. Arya runs into the Brotherhood Without Banners."
     S03E03 "Walk of Punishment"
@@ -1119,7 +1121,7 @@ Agatha All Along [2024]
             "The truth of Agatha Harkness and The Witches' Road."
     S01E07 "Death's Hand in Mine"
             "Those remaining suffer the hand they are dealt in the next trial."
-    S01E05 "Darkest Hour, Wake Thy Power"
+    S01E05 "Darkest Hour__COMMA__ Wake Thy Power"
             "With enemies closing in, the coven flees under the light of a blood moo
             n to the next ghastly trial."
     S01E02 "Circle Sewn with Fate Unlock Thy Hidden Gate"
