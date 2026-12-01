@@ -113,13 +113,13 @@ namespace seneca {
                 indexA = strEpisode.find_first_not_of(' ', indexB + 1);
                 episode.m_summary = strEpisode.substr(indexA);
 
-                std::string commaPlaceholder = "__COMMA__";
-                indexA = episode.m_title.find(commaPlaceholder);
+                // std::string commaPlaceholder = "__COMMA__";
+                // indexA = episode.m_title.find(commaPlaceholder);
 
-                while (indexA != std::string::npos) {
-                    episode.m_title.replace(indexA, commaPlaceholder.size(), ",");
-                    indexA = episode.m_title.find(commaPlaceholder, indexA + 1);
-                }
+                // while (indexA != std::string::npos) {
+                    // episode.m_title.replace(indexA, commaPlaceholder.size(), ",");
+                   //  indexA = episode.m_title.find(commaPlaceholder, indexA + 1);
+                // }
 
                 for (std::size_t i = 0; i < col.size(); i++) {
                     auto* show = dynamic_cast<TvShow*>(col[i]);
