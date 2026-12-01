@@ -14,6 +14,7 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/28/2026      Beginning collection module
 // Grace Currier-Moritsugu  11/29/2026      Adding in rest of the functions
+// Grace Currier-Moritsugu  11/30/2026      Fixing memory leaks and logic issues
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -25,7 +26,7 @@
 #include "collection.h"
 using namespace std;
 namespace seneca {
-    void Collection::trimSummary(MediaItem* item) {
+    void Collection::trimQuotes(MediaItem* item) {
         if (item == nullptr) {
             return;
         }
@@ -36,13 +37,22 @@ namespace seneca {
             summary.end()
         );
         item->setSummary(summary);
+        
+        std::string title = item->getTitle();
+        title.erase(
+            std::remove(title.begin(), title.end(), '"'),
+            title.end()
+        );
+        item->setTitle(title);
     }
 
-    Collection::Collection(const std::string& name) : m_name(name), m_ptr(NULL) {
+    Collection::Collection(const std::string& name) : m_name(name), m_ptr(nullptr) {
     }
 
     Collection::~Collection() {
-        m_ptr = nullptr;
+        for (auto item : m_items) {
+            delete item;
+        }
     }
 
     const std::string& Collection::name() const {
@@ -65,7 +75,7 @@ namespace seneca {
                 return extant->getTitle() == title;
             }
         );
-        if (it != m_items.end()) {
+        if (it == m_items.end()) {
             m_items.push_back(item);
             if (m_ptr) {
                 m_ptr(*this, *item);
@@ -78,7 +88,7 @@ namespace seneca {
     }
 
     MediaItem* Collection::operator[](std::size_t idx) const {
-        if (idx > m_items.size() || idx < 0) {
+        if (idx >= m_items.size() || idx < 0) {
             throw std::out_of_range("Bad index " + std::to_string(idx) + ". Collection has " + std::to_string(m_items.size()) + " items.");
         }
         return m_items[idx];
@@ -94,7 +104,7 @@ namespace seneca {
     void Collection::removeQuotes() {
         for_each(m_items.begin(), m_items.end(), 
             [this](MediaItem* item) { 
-                trimSummary(item);
+                trimQuotes(item);
             }
         );
     }

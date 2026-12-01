@@ -15,6 +15,7 @@
 // Grace Currier-Moritsugu  11/24/2026      Beginning tvShow module
 // Grace Currier-Moritsugu  11/26/2026      Fixing typos and adding in more functions
 // Grace Currier-Moritsugu  11/27/2026      Changing episodes to list
+// Grace Currier-Moritsugu  11/30/2026      Fixing memory leaks and logic issues
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -27,6 +28,7 @@
 #include "mediaItem.h"
 #include "tvShow.h"
 #include "settings.h"
+#include "spellChecker.h"
 namespace seneca {
     TvShow::TvShow(const std::string& title, const std::string& summary, unsigned short year, const std::string id) : 
         MediaItem(title,summary,year), m_id(id), m_episodes()
@@ -86,26 +88,27 @@ namespace seneca {
 
     TvShow* TvShow::createItem(const std::string& strShow) {
         if (strShow.empty() || strShow[0] == '#') {
-            throw std::invalid_argument("Not a valid show.");
+            throw "Not a valid show.";
         }
         std::size_t indexA, indexB;
 
         // find the id
-        indexA = strShow.find(',');
-        std::string id = strShow.substr(0, indexA);
+        indexA = strShow.find_first_not_of(' ');
+        indexB = strShow.find(',');
+        std::string id = strShow.substr(indexA, indexB - indexA);
 
         // find the title
-        indexA = strShow.substr(indexA).find_first_not_of(' ');
+        indexA = strShow.find_first_not_of(' ', indexB + 1);
         indexB = strShow.find(',', indexA);
-        std::string title = strShow.substr(indexA, indexB - indexA);
+        std::string title = seneca::trimString(strShow.substr(indexA, indexB - indexA));
 
         // find the year
-        indexA = strShow.substr(indexB).find_first_not_of(' ');
+        indexA = strShow.find_first_not_of(' ', indexB + 1);
         indexB = strShow.find(',', indexA);
         unsigned short year = std::stoi(strShow.substr(indexA, indexB - indexA), nullptr);
 
         // find the summary
-        indexA = strShow.substr(indexB, strShow.length()).find_first_not_of(' ');
+        indexA = strShow.find_first_not_of(' ', indexB + 1);
         std::string summary = strShow.substr(indexA);
         
         return new TvShow(title,summary,year,id);

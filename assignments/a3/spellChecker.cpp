@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/28/2026      Beginning spellChecker module
+// Grace Currier-Moritsugu  11/30/2026      Fixing logic issues and adding in trim helper function
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -31,8 +32,8 @@ namespace seneca {
         std::size_t i = 0, buffer;
         while (getline(file, line) && i < 6) {
             buffer = line.find(' ');
-            m_badWords[i] = line.substr(0,buffer - 1);
-            buffer = line.substr(buffer).find_first_not_of(' ');
+            m_badWords[i] = line.substr(0,buffer);
+            buffer = line.find_first_not_of(' ', buffer);
             m_goodWords[i] = line.substr(buffer);
             i++;
         }
@@ -58,4 +59,12 @@ namespace seneca {
         }
         
     }
+    std::string trimString(const std::string& s) {
+        std::size_t beginning = s.find_first_not_of(" \t\r\n");
+        if (beginning == std::string::npos) {
+            return "";
+        }
+        std::size_t end = s.find_last_not_of(" \t\r\n");
+          return s.substr(beginning, end - beginning + 1);
+}
 }

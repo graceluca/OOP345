@@ -16,6 +16,7 @@
 // Grace Currier-Moritsugu  11/26/2026      Fixing typos and adding in more functions
 // Grace Currier-Moritsugu  11/27/2026      Removed redundant helper function
 // Grace Currier-Moritsugu  11/29/2026      Fixing compilation errors
+// Grace Currier-Moritsugu  11/30/2026      Fixing memory leaks
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_TVSHOW_H
@@ -25,6 +26,7 @@
 #include <iterator>
 #include <list>
 #include "mediaItem.h"
+#include "spellChecker.h"
 namespace seneca {
     class TvShow;
     struct TvEpisode
@@ -51,7 +53,7 @@ namespace seneca {
             template<typename Collection_t> 
             static void addEpisode(Collection_t& col, const std::string& strEpisode) {
                 if (strEpisode.empty() || strEpisode[0] == '#') {
-                    throw std::invalid_argument("Not a valid episode.");
+                    throw "Not a valid episode.";
                 }
                 std::size_t indexA, indexB;
                 TvEpisode episode;
@@ -61,32 +63,32 @@ namespace seneca {
                 std::string id = strEpisode.substr(0, indexA);
 
                 // find the overall episode number
-                indexA = strEpisode.substr(indexA).find_first_not_of(' ');
+                indexA = strEpisode.find_first_not_of(' ', indexA + 1);
                 indexB = strEpisode.find(',', indexA);
                 episode.m_numberOverall = std::stoi(strEpisode.substr(indexA, indexB - indexA), nullptr);
             
                 // find the season
-                indexA = strEpisode.substr(indexA).find_first_not_of(' ');
+                indexA = strEpisode.find_first_not_of(' ', indexB + 1);
                 indexB = strEpisode.find(',', indexA);
-                if (strEpisode[indexA] == ' ') {
+                if (indexA == indexB || strEpisode[indexA] == ',') {
                     episode.m_season = 1;
-                }
+                }   
                 else {
                     episode.m_season = std::stoi(strEpisode.substr(indexA, indexB - indexA), nullptr);
                 }
 
                 // find the episode number in season
-                indexA = strEpisode.substr(indexB).find_first_not_of(' ');
+                indexA = strEpisode.find_first_not_of(' ', indexB + 1);
                 indexB = strEpisode.find(',', indexA);
                 episode.m_numberInSeason = std::stoi(strEpisode.substr(indexA, indexB - indexA), nullptr);
 
                 // find the air date
-                indexA = strEpisode.substr(indexB).find_first_not_of(' ');
+                indexA = strEpisode.find_first_not_of(' ', indexB + 1);
                 indexB = strEpisode.find(',', indexA);
                 episode.m_airDate = strEpisode.substr(indexA, indexB - indexA);
 
                 // find the length
-                indexA = strEpisode.substr(indexB).find_first_not_of(' ');
+                indexA = strEpisode.find_first_not_of(' ', indexB + 1);
                 indexB = strEpisode.find(',', indexA);
                 std::string strTime = strEpisode.substr(indexA, indexB - indexA);
                 unsigned int hours = std::stoi(strTime.substr(0,2));
@@ -95,13 +97,29 @@ namespace seneca {
                 episode.m_length = (hours * 3600) + (minutes * 60) + seconds;
 
                 // find the title
-                indexA = strEpisode.substr(indexB).find_first_of('"');
-                indexB = strEpisode.substr(indexA + 1).find_first_of('"');
-                episode.m_title = strEpisode.substr(indexA, indexB - indexA);
-
+                indexA = strEpisode.find_first_not_of(' ', indexB + 1);
+                indexB = strEpisode.find(',', indexA + 1);
+                if (strEpisode[indexA] == ',') {
+                    episode.m_title = "";
+                    indexB = indexA;
+                }
+                else if (strEpisode[indexA] == '"') {
+                    indexB = strEpisode.find('"', indexA + 1);
+                    episode.m_title = seneca::trimString(strEpisode.substr(indexA, indexB - indexA + 1));
+                    indexB = strEpisode.find(',', indexB + 1);
+                }
+                
                 // find the summary
-                indexA = strEpisode.substr(indexB + 1).find_first_of('"');
-                episode.m_title = strEpisode.substr(indexA);
+                indexA = strEpisode.find_first_not_of(' ', indexB + 1);
+                episode.m_summary = strEpisode.substr(indexA);
+
+                std::string commaPlaceholder = "__COMMA__";
+                indexA = episode.m_title.find(commaPlaceholder);
+
+                while (indexA != std::string::npos) {
+                    episode.m_title.replace(indexA, commaPlaceholder.size(), ",");
+                    indexA = episode.m_title.find(commaPlaceholder, indexA + 1);
+                }
 
                 for (std::size_t i = 0; i < col.size(); i++) {
                     auto* show = dynamic_cast<TvShow*>(col[i]);

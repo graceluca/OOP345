@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/28/2026      Beginning spellChecker module
+// Grace Currier-Moritsugu  11/30/2026      Adding trim helper function
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_SPELLCHECKER_H
@@ -30,5 +31,6 @@ namespace seneca {
             void operator()(std::string& text);
             void showStatistics(std::ostream& out) const;
     };
+    std::string trimString(const std::string& s);
 }
 #endif

@@ -15,6 +15,7 @@
 // Grace Currier-Moritsugu  11/17/2026      Beginning book module
 // Grace Currier-Moritsugu  11/24/2026      Added in display function from Github
 // Grace Currier-Moritsugu  11/29/2026      Fixing createItem function and compilation errors
+// Grace Currier-Moritsugu  11/29/2026      Fixing memory leaks and logic errors
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -24,6 +25,7 @@
 #include "mediaItem.h"
 #include "book.h"
 #include "settings.h"
+#include "spellChecker.h"
 using namespace std;
 namespace seneca {
     Book::Book(const std::string title, const std::string& summary, unsigned short year, const std::string author, const std::string country, double price) : 
@@ -69,7 +71,7 @@ namespace seneca {
 
     Book* Book::createItem(const std::string& strBook) {
         if (strBook.empty() || strBook[0] == '#') {
-            throw std::invalid_argument("Not a valid book.");
+            throw "Not a valid book.";
         }
         std::size_t indexA, indexB;
 
@@ -78,27 +80,27 @@ namespace seneca {
         std::string author = strBook.substr(0, indexA);
 
         // find the title
-        indexA = strBook.substr(indexA, strBook.length()).find_first_not_of(' ');
+        indexA = strBook.find_first_not_of(' ', indexA + 1); // ignore leading whitespace
         indexB = strBook.find(',', indexA);
-        std::string title = strBook.substr(indexA, indexB - indexA);
+        std::string title = seneca::trimString(strBook.substr(indexA, indexB - indexA));
 
         // find the country
-        indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
+        indexA = strBook.find_first_not_of(' ', indexB + 1);
         indexB = strBook.find(',', indexA);
         std::string country = strBook.substr(indexA, indexB - indexA);
 
         // find the price
-        indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
+        indexA = strBook.find_first_not_of(' ', indexB + 1);
         indexB = strBook.find(',', indexA);
         double price = std::stod(strBook.substr(indexA, indexB - indexA), nullptr);
 
         // find the year
-        indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
+        indexA = strBook.find_first_not_of(' ', indexB + 1);
         indexB = strBook.find(',', indexA);
         unsigned short year = std::stoi(strBook.substr(indexA, indexB - indexA), nullptr);
 
         //find the summary
-        indexA = strBook.substr(indexB, strBook.length()).find_first_not_of(' ');
+        indexA = strBook.find_first_not_of(' ', indexB + 1);
         std::string summary = strBook.substr(indexA);
 
         return new Book(title, summary, year, author, country, price);

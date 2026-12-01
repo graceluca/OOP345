@@ -14,6 +14,7 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/24/2026      Beginning movie module
 // Grace Currier-Moritsugu  11/29/2026      Fixing createItem function
+// Grace Currier-Moritsugu  11/29/2026      Fixing memory leaks and logic errors
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -23,6 +24,7 @@
 #include "mediaItem.h"
 #include "movie.h"
 #include "settings.h"
+#include "spellChecker.h"
 using namespace std;
 namespace seneca {
     void Movie::display(std::ostream& out) const {
@@ -60,21 +62,22 @@ namespace seneca {
 
     Movie* Movie::createItem(const std::string& strMovie) {
         if (strMovie.empty() || strMovie[0] == '#') {
-            throw std::invalid_argument("Not a valid movie.");
+            throw "Not a valid movie.";
         }
         std::size_t indexA, indexB;
 
         // find the title
-        indexA = strMovie.find(',');
-        std::string title = strMovie.substr(0, indexA);
+        indexA = strMovie.find_first_not_of(' '); // ignore leading whitespace
+        indexB = strMovie.find(',');
+        std::string title = seneca::trimString(strMovie.substr(indexA, indexB - indexA));
 
         // find the year
-        indexA = strMovie.substr(indexA, strMovie.length()).find_first_not_of(' ');
+        indexA = strMovie.find_first_not_of(' ', indexB + 1);
         indexB = strMovie.find(',', indexA);
         unsigned short year = std::stoi(strMovie.substr(indexA, indexB - indexA), nullptr);
 
         // find the summary
-        indexA = strMovie.substr(indexB, strMovie.length()).find_first_not_of(' ');
+        indexA = strMovie.find_first_not_of(' ', indexB + 1);
         std::string summary = strMovie.substr(indexA);
         
         return new Movie(title,summary,year);

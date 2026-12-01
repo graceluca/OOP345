@@ -14,6 +14,7 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  11/28/2026      Beginning collection module
 // Grace Currier-Moritsugu  11/29/2026      Added definition of insertion operator
+// Grace Currier-Moritsugu  11/30/2026      Renaming trimSummary to better describe it
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_COLLECTION_H
@@ -28,7 +29,7 @@ namespace seneca {
             std::string m_name;
             std::vector<MediaItem*> m_items{};
             void (*m_ptr)(const Collection&, const MediaItem&);
-            void trimSummary(MediaItem* item);
+            void trimQuotes(MediaItem* item);
         public:
             Collection(const std::string& name);
             
