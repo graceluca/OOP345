@@ -31,6 +31,6 @@ namespace seneca {
             std::string extractToken(const std::string& str, std::size_t& next_pos, bool& more);
             static void setDelimiter(char newDelimeter);
             static char getDelimiter();
-    }
+    };
 }
 #endif

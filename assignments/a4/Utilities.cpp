@@ -37,7 +37,7 @@ namespace seneca {
         if (more) {
             next_pos = index;
         }
-        else if (token == m_delimiter) {
+        else if (token.size() == 1  &&  token[0] == m_delimiter) {
             throw "Delimiter found";
         }
         m_widthField = (m_widthField < token.length()) ? token.length() : m_widthField;

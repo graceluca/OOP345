@@ -1,0 +1,119 @@
+Command Line: ./asgn Stations1.txt Stations2.txt
+
+026== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==115026== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==115026== Command: ./asgn Stations1.txt Stations2.txt
+==115026== 
+terminate called after throwing an instance of 'std::invalid_argument'
+  what():  stoi
+==115026== 
+==115026== Process terminating with default action of signal 6 (SIGABRT)
+==115026==    at 0x4BC1BEC: __pthread_kill_implementation (pthread_kill.c:44)
+==115026==    by 0x4BC1BEC: __pthread_kill_internal (pthread_kill.c:78)
+==115026==    by 0x4BC1BEC: pthread_kill@@GLIBC_2.34 (pthread_kill.c:89)
+==115026==    by 0x4B6827D: raise (raise.c:26)
+==115026==    by 0x4B4B8FE: abort (abort.c:79)
+==115026==    by 0x491CFF4: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49320D9: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x491CA54: std::terminate() (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x4932390: __cxa_throw (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x4920276: std::__throw_invalid_argument(char const*) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10B2DF: int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) (string_conversions.h:85)
+==115026==    by 0x10B1BF: std::__cxx11::stoi(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long*, int) (basic_string.h:4121)
+==115026==    by 0x10AE41: seneca::Station::Station(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (Station.cpp:33)
+==115026==    by 0x10C14B: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:121)
+==115026== 
+==115026== HEAP SUMMARY:
+==115026==     in use at exit: 86,742 bytes in 8 blocks
+==115026==   total heap usage: 9 allocs, 1 frees, 86,774 bytes allocated
+==115026== 
+==115026== 29 bytes in 1 blocks are still reachable in loss record 1 of 8
+==115026==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x497D148: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x4959E5A: std::logic_error::logic_error(char const*) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x4959F34: std::invalid_argument::invalid_argument(char const*) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x4920260: std::__throw_invalid_argument(char const*) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10B2DF: int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) (string_conversions.h:85)
+==115026==    by 0x10B1BF: std::__cxx11::stoi(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long*, int) (basic_string.h:4121)
+==115026==    by 0x10AE41: seneca::Station::Station(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (Station.cpp:33)
+==115026==    by 0x10C14B: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:121)
+==115026==    by 0x10B520: main (tester_1.cpp:38)
+==115026== 
+==115026== 31 bytes in 1 blocks are still reachable in loss record 2 of 8
+==115026==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x10C7C8: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+==115026==    by 0x49E2D1E: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::substr(unsigned long, unsigned long) const (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10AE2B: seneca::Station::Station(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (Station.cpp:33)
+==115026==    by 0x10C14B: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:121)
+==115026==    by 0x10B520: main (tester_1.cpp:38)
+==115026== 
+==115026== 50 bytes in 1 blocks are still reachable in loss record 3 of 8
+==115026==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x49DF70E: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49E104F: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x494D26B: std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10C132: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:120)
+==115026==    by 0x10B520: main (tester_1.cpp:38)
+==115026== 
+==115026== 144 bytes in 1 blocks are possibly lost in loss record 4 of 8
+==115026==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x4930D4B: __cxa_allocate_exception (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x492024A: std::__throw_invalid_argument(char const*) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10B2DF: int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) (string_conversions.h:85)
+==115026==    by 0x10B1BF: std::__cxx11::stoi(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long*, int) (basic_string.h:4121)
+==115026==    by 0x10AE41: seneca::Station::Station(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (Station.cpp:33)
+==115026==    by 0x10C14B: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:121)
+==115026==    by 0x10B520: main (tester_1.cpp:38)
+==115026== 
+==115026== 472 bytes in 1 blocks are still reachable in loss record 5 of 8
+==115026==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x4BA8F5E: __fopen_internal (iofopen.c:65)
+==115026==    by 0x4BA8F5E: fopen@@GLIBC_2.2.5 (iofopen.c:86)
+==115026==    by 0x497006C: std::__basic_file<char>::open(char const*, std::_Ios_Openmode, int) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49A5F2E: std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49A6CAC: std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10C017: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:111)
+==115026==    by 0x10B520: main (tester_1.cpp:38)
+==115026== 
+==115026== 4,096 bytes in 1 blocks are still reachable in loss record 6 of 8
+==115026==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x4BA8294: _IO_file_doallocate (filedoalloc.c:101)
+==115026==    by 0x4BB85E3: _IO_doallocbuf (genops.c:347)
+==115026==    by 0x4BB604F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:747)
+==115026==    by 0x4BB6B6E: _IO_new_file_xsputn (fileops.c:1246)
+==115026==    by 0x4BB6B6E: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1199)
+==115026==    by 0x4BA9AF1: fwrite (iofwrite.c:39)
+==115026==    by 0x49CDDC3: std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49CE13B: std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10B413: main (tester_1.cpp:24)
+==115026== 
+==115026== 8,192 bytes in 1 blocks are still reachable in loss record 7 of 8
+==115026==    at 0x48485C3: operator new[](unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x49A1BC3: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49A5F46: std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x49A6CAC: std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x10C017: loadStations(char const*, std::vector<seneca::Station, std::allocator<seneca::Station> >&) (tester_1.cpp:111)
+==115026==    by 0x10B520: main (tester_1.cpp:38)
+==115026== 
+==115026== 73,728 bytes in 1 blocks are still reachable in loss record 8 of 8
+==115026==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==115026==    by 0x492E38E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==115026==    by 0x400571E: call_init.part.0 (dl-init.c:74)
+==115026==    by 0x4005823: call_init (dl-init.c:120)
+==115026==    by 0x4005823: _dl_init (dl-init.c:121)
+==115026==    by 0x401F58F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+==115026==    by 0x2: ???
+==115026==    by 0x1FFEFFFFAA: ???
+==115026==    by 0x1FFEFFFFB1: ???
+==115026==    by 0x1FFEFFFFBF: ???
+==115026== 
+==115026== LEAK SUMMARY:
+==115026==    definitely lost: 0 bytes in 0 blocks
+==115026==    indirectly lost: 0 bytes in 0 blocks
+==115026==      possibly lost: 144 bytes in 1 blocks
+==115026==    still reachable: 86,598 bytes in 7 blocks
+==115026==                       of which reachable via heuristic:
+==115026==                         stdstring          : 29 bytes in 1 blocks
+==115026==         suppressed: 0 bytes in 0 blocks
+==115026== 
+==115026== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

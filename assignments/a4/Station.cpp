@@ -26,13 +26,13 @@ namespace seneca {
     Station::Station(const std::string& strStation) {
         seneca::Utilities utils;
         std::size_t indexA = strStation.find_first_not_of(' ');
-        std::size_t indexB = strStation.find(utils.getDelimeter(), indexA);
+        std::size_t indexB = strStation.find(utils.getDelimiter(), indexA);
         m_itemName = strStation.substr(indexA, indexB - indexA);
         indexA = indexB;
-        indexB = strStation.find(utils.getDelimeter(), indexA + 1);
+        indexB = strStation.find(utils.getDelimiter(), indexA + 1);
         m_nextSerial = std::stoi(strStation.substr(indexB, indexA - indexB));
         indexA = indexB;
-        indexB = strStation.find(utils.getDelimeter(), indexA + 1);
+        indexB = strStation.find(utils.getDelimiter(), indexA + 1);
         m_stock = std::stoi(strStation.substr(indexB, indexA - indexB));
         m_widthField = (utils.getFieldWidth() > m_widthField) ? utils.getFieldWidth() : m_widthField;
     }
@@ -56,7 +56,11 @@ namespace seneca {
     }
 
     void Station::display(std::ostream& os, bool full) const {
-        os << std::setw(3) << m_id << " | "  << std::setw(m_widthField) << m_itemName << " | " std::setw(6) << m_nextSerial " | ";
+        os 
+            << std::setw(3) << m_id << " | "  
+            << std::setw(m_widthField) 
+            << m_itemName << " | " 
+            << std::setw(6) << m_nextSerial << " | ";
         if (full) {
             os << std::setw(4) << m_stock << " | " << m_description; 
         }
