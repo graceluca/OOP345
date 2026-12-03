@@ -13,10 +13,12 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  12/01/2026      Beginning Station module
+// Grace Currier-Moritsugu  12/01/2026      Fixing typos
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
 #include <string>
+#include <iomanip>
 #include "Station.h"
 #include "Utilities.h"
 using namespace std;
@@ -24,15 +26,15 @@ namespace seneca {
     Station::Station(const std::string& strStation) {
         seneca::Utilities utils;
         std::size_t indexA = strStation.find_first_not_of(' ');
-        std::size_t indexB = strStation.find(utils.getDelimeter, indexA);
+        std::size_t indexB = strStation.find(utils.getDelimeter(), indexA);
         m_itemName = strStation.substr(indexA, indexB - indexA);
         indexA = indexB;
-        indexB = strStation.find(utils.getDelimeter, indexA + 1);
+        indexB = strStation.find(utils.getDelimeter(), indexA + 1);
         m_nextSerial = std::stoi(strStation.substr(indexB, indexA - indexB));
         indexA = indexB;
-        indexB = strStation.find(utils.getDelimeter, indexA + 1);
+        indexB = strStation.find(utils.getDelimeter(), indexA + 1);
         m_stock = std::stoi(strStation.substr(indexB, indexA - indexB));
-        m_widthField = (utils.getFieldWidth > m_widthField) ? utils.getFieldWidth : m_widthField;
+        m_widthField = (utils.getFieldWidth() > m_widthField) ? utils.getFieldWidth() : m_widthField;
     }
 
     const std::string& Station::getItemName() const {
@@ -59,6 +61,5 @@ namespace seneca {
             os << std::setw(4) << m_stock << " | " << m_description; 
         }
         os << std::endl;
-        return os;
     }
 }

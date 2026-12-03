@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  12/01/2026      Beginning Station module
+// Grace Currier-Moritsugu  12/01/2026      Fixing typos
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_STATION_H
@@ -32,7 +33,7 @@ namespace seneca {
         public: 
             Station(const std::string& strStation);
             const std::string& getItemName() const;
-            std::size_t getNextSerialNumber() const;
+            std::size_t getNextSerialNumber();
             std::size_t getQuantity() const;
             void updateQuantity();
             void display(std::ostream& os, bool full) const;
