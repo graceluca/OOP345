@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  12/01/2026      Beginning Utilities module
+// Grace Currier-Moritsugu  12/01/2026      Fixing typos
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -30,14 +31,14 @@ namespace seneca {
     }
 
     std::string Utilities::extractToken(const std::string& str, std::size_t& next_pos, bool& more) {
-        std::size_t index = str.find(m_delimeter, next_pos);
+        std::size_t index = str.find(m_delimiter, next_pos);
         std::string token = str.substr(next_pos, index);
         more = (token != "");
         if (more) {
             next_pos = index;
         }
-        else if (token == m_delimeter) {
-            throw "Delimeter found";
+        else if (token == m_delimiter) {
+            throw "Delimiter found";
         }
         m_widthField = (m_widthField < token.length()) ? token.length() : m_widthField;
         std::size_t beginning = token.find_first_not_of(' ');
@@ -45,11 +46,11 @@ namespace seneca {
         return (beginning != std::string::npos) ? token.substr(beginning, end - beginning + 1) : token;
     }
 
-    static void Utilities::setDelimeter(char newDelimeter) {
-        m_delimeter = newDelimeter;
+    void Utilities::setDelimiter(char newDelimeter) {
+        m_delimiter = newDelimeter;
     }
     
-    static char Utilities::getDelimeter() {
-        return m_delimeter;
+    char Utilities::getDelimiter() {
+        return m_delimiter;
     }
 }

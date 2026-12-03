@@ -13,6 +13,7 @@
 // -----------------------------------------------------------
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  12/01/2026      Beginning Utilities module
+// Grace Currier-Moritsugu  12/01/2026      Fixing typos
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #ifndef SENECA_UTILITIES_H
@@ -23,13 +24,13 @@ namespace seneca {
     class Utilities {
         private:
             std::size_t m_widthField = 1;
-            static inline char m_delimeter;
+            static inline char m_delimiter;
         public:
             void setFieldWidth(std::size_t newWidth);
             std::size_t getFieldWidth() const;
             std::string extractToken(const std::string& str, std::size_t& next_pos, bool& more);
-            static void setDelimeter(char newDelimeter);
-            static char getDelimeter();
+            static void setDelimiter(char newDelimeter);
+            static char getDelimiter();
     }
 }
 #endif
