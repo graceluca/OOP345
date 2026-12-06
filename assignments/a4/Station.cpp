@@ -14,12 +14,13 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  12/01/2026      Beginning Station module
 // Grace Currier-Moritsugu  12/01/2026      Fixing typos
-// Grace Currier-Moritsugu  12/06/2026      Fixing error with id initialization
+// Grace Currier-Moritsugu  12/06/2026      Fixing error with id initialization and the constructor
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
 #include <string>
 #include <iomanip>
+#include <algorithm>
 #include "Station.h"
 #include "Utilities.h"
 using namespace std;
@@ -28,16 +29,25 @@ namespace seneca {
         static std::size_t nextId = 1;
         m_id = nextId++;
         seneca::Utilities utils;
-        auto beginning = strStation.find_first_not_of(' ');
-        auto delimiter1 = strStation.find(utils.getDelimiter(), beginning);
-        auto delimiter2 = strStation.find(utils.getDelimiter(), delimiter1 + 1);
-        auto delimiter3 = strStation.find(utils.getDelimiter(), delimiter2 + 1);
+        std::size_t next = 0;
+        bool more = true;
 
-        m_itemName = strStation.substr(beginning, delimiter1);
-        m_nextSerial = std::stoi(strStation.substr(delimiter1 + 1, delimiter2 - delimiter1 - 1));
-        m_stock = std::stoi(strStation.substr(delimiter2 + 1, delimiter3 - delimiter2 - 1));
-        m_widthField = (utils.getFieldWidth() > m_widthField) ? utils.getFieldWidth() : m_widthField;
-        m_description = strStation.substr(delimiter3 + 1);
+        m_itemName = utils.extractToken(strStation, next, more);
+        
+        m_nextSerial = std::stoi(
+            utils.extractToken(strStation, next, more));
+        m_stock = std::stoi(
+            utils.extractToken(strStation, next, more));
+
+        m_widthField = std::max(m_widthField, utils.getFieldWidth());
+
+        if (more) {
+            m_description = utils.extractToken(strStation, next, more);
+        }
+        else {
+            m_description.clear();
+        }
+        
     }
 
     const std::string& Station::getItemName() const {
@@ -60,9 +70,10 @@ namespace seneca {
 
     void Station::display(std::ostream& os, bool full) const {
         os 
-            << std::setfill('0') << std::setw(3) << m_id << " | "  
-            << std::setw(m_widthField) << m_itemName << " | " 
-            << std::setfill('0') << std::setw(6) << m_nextSerial << std::setfill(' ') << " | ";
+            << std::setfill('0') << std::setw(3) << m_id << " | " 
+            << std::setfill(' ') << std::left << std::setw(m_widthField) << m_itemName 
+            << std::right << " | " << std::setfill('0') << std::setw(6) << m_nextSerial 
+            << std::setfill(' ') << " | ";
         if (full) {
             os 
                 << std::setfill(' ') << std::setw(4) << m_stock
