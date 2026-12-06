@@ -45,7 +45,6 @@ Data: [a]    Delimiter: [b]
 Data: [Hello]    Delimiter: [l]
    Token: [He] [2]
    ERROR: No token.
-   Token: [o] [2]
 Data: [apple,orange,banana,kiwi,strawberry,yellow watermellon]    Delimiter: [,]
    Token: [apple] [5]
    Token: [orange] [6]

@@ -46,13 +46,8 @@ namespace seneca {
 
         const std::size_t beginning = token.find_first_not_of(' ');
         if (beginning == std::string::npos) {
-            if (delimiter == std::string::npos) {
-                more = false;
-                next_pos = str.size();
-            } else {
-                next_pos = delimiter + 1;
-                more = next_pos < str.size();
-            }
+            more = false;
+            next_pos = str.size();
             throw "No token";
         }
 
