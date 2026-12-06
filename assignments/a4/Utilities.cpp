@@ -18,6 +18,7 @@
 ***********************************************************************/
 #include <iostream>
 #include <string>
+#include <algorithm>
 #include "Utilities.h"
 using namespace std;
 namespace seneca {
@@ -31,19 +32,40 @@ namespace seneca {
     }
 
     std::string Utilities::extractToken(const std::string& str, std::size_t& next_pos, bool& more) {
-        std::size_t index = str.find(m_delimiter, next_pos);
-        std::string token = str.substr(next_pos, index);
-        more = (token != "");
-        if (more) {
-            next_pos = index;
+        more = (next_pos < str.size());
+        if (!more) {
+            return {};
         }
-        else if (token.size() == 1  &&  token[0] == m_delimiter) {
-            throw "Delimiter found";
+        const std::size_t delimiter = str.find(m_delimiter, next_pos);
+        const std::size_t length = 
+            delimiter == std::string::npos 
+                ? std::string::npos 
+                : delimiter - next_pos;
+        
+        std::string token = str.substr(next_pos, length);
+
+        const std::size_t beginning = token.find_first_not_of(' ');
+        if (beginning == std::string::npos) {
+            if (delimiter == std::string::npos) {
+                more = false;
+                next_pos = str.size();
+            } else {
+                next_pos = delimiter + 1;
+                more = next_pos < str.size();
+            }
+            throw "No token";
         }
-        m_widthField = (m_widthField < token.length()) ? token.length() : m_widthField;
-        std::size_t beginning = token.find_first_not_of(' ');
-        std::size_t end = token.find_last_not_of(' ');
-        return (beginning != std::string::npos) ? token.substr(beginning, end - beginning + 1) : token;
+
+        const std::size_t end = token.find_last_not_of(' ');
+        token = token.substr(beginning, end - beginning + 1);
+
+        m_widthField = std::max(m_widthField, token.length());
+
+        more = (delimiter != std::string::npos);
+
+        next_pos = more ? delimiter + 1 : str.size();
+
+        return token;
     }
 
     void Utilities::setDelimiter(char newDelimeter) {

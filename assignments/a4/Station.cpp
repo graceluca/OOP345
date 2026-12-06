@@ -14,6 +14,7 @@
 // Name                     Date            Reason
 // Grace Currier-Moritsugu  12/01/2026      Beginning Station module
 // Grace Currier-Moritsugu  12/01/2026      Fixing typos
+// Grace Currier-Moritsugu  12/06/2026      Fixing error with id initialization
 /////////////////////////////////////////////////////////////////
 ***********************************************************************/
 #include <iostream>
@@ -24,17 +25,19 @@
 using namespace std;
 namespace seneca {
     Station::Station(const std::string& strStation) {
+        static std::size_t nextId = 1;
+        m_id = nextId++;
         seneca::Utilities utils;
-        std::size_t indexA = strStation.find_first_not_of(' ');
-        std::size_t indexB = strStation.find(utils.getDelimiter(), indexA);
-        m_itemName = strStation.substr(indexA, indexB - indexA);
-        indexA = indexB;
-        indexB = strStation.find(utils.getDelimiter(), indexA + 1);
-        m_nextSerial = std::stoi(strStation.substr(indexB, indexA - indexB));
-        indexA = indexB;
-        indexB = strStation.find(utils.getDelimiter(), indexA + 1);
-        m_stock = std::stoi(strStation.substr(indexB, indexA - indexB));
+        auto beginning = strStation.find_first_not_of(' ');
+        auto delimiter1 = strStation.find(utils.getDelimiter(), beginning);
+        auto delimiter2 = strStation.find(utils.getDelimiter(), delimiter1 + 1);
+        auto delimiter3 = strStation.find(utils.getDelimiter(), delimiter2 + 1);
+
+        m_itemName = strStation.substr(beginning, delimiter1);
+        m_nextSerial = std::stoi(strStation.substr(delimiter1 + 1, delimiter2 - delimiter1 - 1));
+        m_stock = std::stoi(strStation.substr(delimiter2 + 1, delimiter3 - delimiter2 - 1));
         m_widthField = (utils.getFieldWidth() > m_widthField) ? utils.getFieldWidth() : m_widthField;
+        m_description = strStation.substr(delimiter3 + 1);
     }
 
     const std::string& Station::getItemName() const {
@@ -57,12 +60,13 @@ namespace seneca {
 
     void Station::display(std::ostream& os, bool full) const {
         os 
-            << std::setw(3) << m_id << " | "  
-            << std::setw(m_widthField) 
-            << m_itemName << " | " 
-            << std::setw(6) << m_nextSerial << " | ";
+            << std::setfill('0') << std::setw(3) << m_id << " | "  
+            << std::setw(m_widthField) << m_itemName << " | " 
+            << std::setfill('0') << std::setw(6) << m_nextSerial << std::setfill(' ') << " | ";
         if (full) {
-            os << std::setw(4) << m_stock << " | " << m_description; 
+            os 
+                << std::setfill(' ') << std::setw(4) << m_stock
+                << " | " << m_description;
         }
         os << std::endl;
     }
