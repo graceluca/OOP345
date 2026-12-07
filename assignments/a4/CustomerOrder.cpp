@@ -65,10 +65,17 @@ namespace seneca {
         m_lstItem(std::exchange(other.m_lstItem, nullptr)){}
     
     CustomerOrder& CustomerOrder::operator=(CustomerOrder&& other) noexcept {
-        m_name = std::move(other.m_name);
-        m_product = std::move(other.m_product);
-        m_cntItem = std::exchange(other.m_cntItem, 0);
-        m_lstItem = std::exchange(other.m_lstItem, nullptr);
+        if (this != &other) {
+            for (std::size_t i = 0; i < m_cntItem; i++) {
+                delete m_lstItem[i];
+            }
+            delete[] m_lstItem;
+            m_name = std::move(other.m_name);
+            m_product = std::move(other.m_product);
+            m_cntItem = std::exchange(other.m_cntItem, 0);
+            m_lstItem = std::exchange(other.m_lstItem, nullptr);
+        } 
+        
         return *this;
     }
 

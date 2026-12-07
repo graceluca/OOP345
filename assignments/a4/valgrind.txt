@@ -1,62 +1,29 @@
-Command Line: ./asgn Stations1.txt Stations2.txt
-
-========================================
-=         Stations (summary)           =
-========================================
-001 | Armchair | 654321 | 
-002 | Bed | 123456 | 
-003 | Dresser | 056789 | 
-004 | N==6280== 
-==6280== HEAP SUMMARY:
-==6280==     in use at exit: 0 bytes in 0 blocks
-==6280==   total heap usage: 29 allocs, 29 frees, 97,438 bytes allocated
-==6280== 
-==6280== All heap blocks were freed -- no leaks are possible
-==6280== 
-==6280== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-   10 |   Upholstered Wing Chair
-002 | Bed | 123456 |    5 |   Queen size bed with headboard
-003 | Dresser | 056789 |    7 |   6-Drawer Unit
-004 | Nighttable | 000887 |    5 |   Nightstand with 2 drawers
-005 | Filing Cabinet  | 987654 |    5 |  3-drawer filing cabinet
-006 | Office Chair    | 147852 |   20 |  High-back carpet-rollers
-007 | Bookcase        | 000987 |    5 |  5-shelf open bookcase
-008 | Desk            | 459214 |    2 |  6-foot worktable
-
-
-========================================
-=          Manual Validation           =
-========================================
-getItemName(): Armchair
-getNextSerialNumber(): 654321
-getNextSerialNumber(): 654322
-getQuantity(): 10
-getQuantity(): 9
-
-========================================
-=              Utilities               =
-========================================
-Data: [a]    Delimiter: [a]
-   ERROR: No token.
-Data: [a]    Delimiter: [b]
-   Token: [a] [1]
-Data: [Hello]    Delimiter: [l]
-   Token: [He] [2]
-   ERROR: No token.
-   Token: [o] [2]
-Data: [apple,orange,banana,kiwi,strawberry,yellow watermellon]    Delimiter: [,]
-   Token: [apple] [5]
-   Token: [orange] [6]
-   Token: [banana] [6]
-   Token: [kiwi] [6]
-   Token: [strawberry] [10]
-   Token: [yellow watermellon] [18]
-Data: [Gengar|Arcanine|Bulbasaur|Blaziken|C h a r i z a r d|Umbreon|Lucario|Eevee]    Delimiter: [|]
-   Token: [Gengar] [6]
-   Token: [Arcanine] [8]
-   Token: [Bulbasaur] [9]
-   Token: [Blaziken] [9]
-   Token: [C h a r i z a r d] [17]
-   Token: [Umbreon] [17]
-   Token: [Lucario] [17]
-   Token: [Eevee] [17]
+==15507== Memcheck, a memory error detector
+==15507== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==15507== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==15507== Command: ./asgn Stations1.txt Stations2.txt CustomerOrders.txt
+==15507== Parent PID: 3768
+==15507== 
+==15507== 
+==15507== HEAP SUMMARY:
+==15507==     in use at exit: 168 bytes in 4 blocks
+==15507==   total heap usage: 97 allocs, 93 frees, 107,199 bytes allocated
+==15507== 
+==15507== 144 bytes in 3 blocks are indirectly lost in loss record 1 of 2
+==15507==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==15507==    by 0x10C700: seneca::CustomerOrder::CustomerOrder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (CustomerOrder.cpp:52)
+==15507==    by 0x10EA97: main (tester_2.cpp:154)
+==15507== 
+==15507== 168 (24 direct, 144 indirect) bytes in 1 blocks are definitely lost in loss record 2 of 2
+==15507==    at 0x48485C3: operator new[](unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==15507==    by 0x10C69E: seneca::CustomerOrder::CustomerOrder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (CustomerOrder.cpp:49)
+==15507==    by 0x10EA97: main (tester_2.cpp:154)
+==15507== 
+==15507== LEAK SUMMARY:
+==15507==    definitely lost: 24 bytes in 1 blocks
+==15507==    indirectly lost: 144 bytes in 3 blocks
+==15507==      possibly lost: 0 bytes in 0 blocks
+==15507==    still reachable: 0 bytes in 0 blocks
+==15507==         suppressed: 0 bytes in 0 blocks
+==15507== 
+==15507== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
