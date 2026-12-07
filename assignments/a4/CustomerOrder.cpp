@@ -26,6 +26,8 @@
 using namespace std;
 namespace seneca {
 
+    std::size_t CustomerOrder::m_widthField = 0;
+
     CustomerOrder::CustomerOrder(const std::string& strOrder) {
         seneca::Utilities utils;
         std::size_t next = 0;
@@ -87,6 +89,20 @@ namespace seneca {
                         return item !=  nullptr && item->m_isFilled;
                     }
             ));
+    }
+
+    bool CustomerOrder::isItemFilled(const std::string& itemName) const {
+        return m_cntItem == 0 || 
+            (m_lstItem != nullptr && 
+                std::all_of(
+                    m_lstItem,
+                    m_lstItem + m_cntItem,
+                    [&itemName](const Item* item) {
+                        return item != nullptr 
+                            && (item->m_itemName != itemName || item->m_isFilled);
+                        }
+                )
+            );
     }
 
     void CustomerOrder::fillItem(Station& station, std::ostream& os) {
